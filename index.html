@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse チャットへ移動中</title>
+<style>
+  body { font-family: sans-serif; margin: 2rem; line-height: 1.7; color: #222; }
+  a.button { display: inline-block; padding: 0.8rem 1.2rem; border: 1px solid #222; border-radius: 8px; color: #222; text-decoration: none; }
+</style>
+<script>
+  (function () {
+    var chat = new URLSearchParams(window.location.search).get('chat');
+    if (chat && /^[A-Za-z0-9-]{1,64}$/.test(chat)) {
+      var url = 'hatch://thread/' + encodeURIComponent(chat);
+      window.addEventListener('DOMContentLoaded', function () {
+        var link = document.getElementById('open');
+        link.href = url;
+        link.textContent = 'Museでチャットを開く';
+      });
+      window.location.replace(url);
+    }
+  })();
+</script>
+</head>
+<body>
+  <h1>Muse チャットへ移動中です</h1>
+  <p>自動で開かない場合は、下のボタンを押してください。</p>
+  <p><a id="open" class="button" href="#">チャットを開く</a></p>
+  <p>リンクに問題がある場合は、Museアプリに戻ってチャット一覧から開いてください。</p>
+</body>
+</html>
