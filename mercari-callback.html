@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercari 認可コード表示</title>
+<style>
+  body { font-family: sans-serif; margin: 2em; word-break: break-all; }
+  .label { color: #555; font-size: 1em; margin-top: 1.5em; }
+  .value { font-size: 1.6em; font-weight: bold; }
+  .missing { color: #b00; }
+</style>
+</head>
+<body>
+<h1>Mercari 認可結果</h1>
+<p>このページは認可コード（code）と state を画面に表示するだけです。外部への送信・記録は一切しません。</p>
+<div class="label">code</div>
+<div class="value" id="code"></div>
+<div class="label">state</div>
+<div class="value" id="state"></div>
+<div class="label">error</div>
+<div class="value missing" id="error"></div>
+<script>
+  var q = new URLSearchParams(location.search);
+  function show(id, v) {
+    var el = document.getElementById(id);
+    el.textContent = v ? v : "（なし）";
+    if (!v) el.classList.add("missing");
+  }
+  show("code", q.get("code"));
+  show("state", q.get("state"));
+  var err = q.get("error");
+  document.getElementById("error").textContent = err ? (err + " " + (q.get("error_description") || "")) : "（なし）";
+  if (!err) document.getElementById("error").classList.remove("missing");
+</script>
+</body>
+</html>
